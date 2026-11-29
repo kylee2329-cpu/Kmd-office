@@ -34,6 +34,7 @@ body {
   background: #0b0a09;
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
+  cursor: pointer;
 }
 
 #bg {

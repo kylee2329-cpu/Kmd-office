@@ -287,10 +287,11 @@
     syncFitSeg();
 
     /* ---- 이벤트 ---- */
-    document.addEventListener('click', function (e) {
+    function handleTapOrClick(e) {
       var t = e.target;
       while (t && t !== document.body) {
-        if (t.id === 'hud' || (t.className && t.className.indexOf && t.className.indexOf('hbtn') >= 0)) {
+        if (t.id === 'hud' || t.id === 'tip' || t.id === 'unlockBtn' ||
+            (t.className && t.className.indexOf && t.className.indexOf('hbtn') >= 0)) {
           bumpHud();
           return;
         }
@@ -298,7 +299,17 @@
       }
       if (tipOpen) { return; }
       showHud();
+    }
+    document.addEventListener('click', handleTapOrClick, false);
+    document.addEventListener('touchend', function (e) {
+      /* iOS Safari는 cursor:pointer 없는 캔버스/배경 탭 시 click을 쏘지 않으므로 touchend로 HUD 표시 */
+      handleTapOrClick(e);
     }, false);
+
+    /* 처음 열었을 때 컨트롤 바 위치를 바로 볼 수 있도록 5초간 표시 */
+    showHud();
+    if (hudTimer) { window.clearTimeout(hudTimer); }
+    hudTimer = window.setTimeout(hideHud, 5500);
 
     elBtnPlay.addEventListener('click', function () {
       if (window.KMDScene.isPaused()) { window.KMDScene.resume(); }
