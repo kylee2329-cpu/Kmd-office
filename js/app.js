@@ -264,8 +264,18 @@
     }
 
     /* 장면 초기화 */
-    window.KMDScene.init(document.getElementById('fx'), document.getElementById('weather'),
-      'assets/window-mask.png');
+    window.KMDScene.init({
+      bg: document.getElementById('bg'),
+      plate: document.getElementById('plate'),
+      trees: document.getElementById('trees'),
+      weather: document.getElementById('weather'),
+      front: document.getElementById('front'),
+      lp: document.getElementById('lp'),
+      fx: document.getElementById('fx'),
+      maskSrc: 'assets/window-mask.png',
+      treeSrc: 'assets/window-trees.png',
+      plateSrc: 'assets/window-plate.jpg'
+    });
     layout();
     window.KMDScene.start();
     syncPlayBtn();
