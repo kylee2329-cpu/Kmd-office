@@ -8,7 +8,7 @@
      #trees   나무 레이어(window-trees.png)를 가로 띠로 잘라 바람만큼 휘어 그림
      #weather 비·눈·강풍 (깊이별 3~4겹 + 유리에 맺힌 물방울)
      #front   창틀·소품(원본에서 유리만 뚫은 정지 캔버스) — 매 프레임 마스킹 불필요
-     #lp      턴테이블 LP: 33⅓rpm 라벨 회전 + 일렁이는 빛 반사
+     #lp      턴테이블 LP: 느긋한 18rpm 라벨 회전 + 일렁이는 빛 반사
      #fx      실내 온기 + 머그잔 김
 
    하나의 바람 세기(windF)가 빗줄기 기울기·눈발 쏠림·나뭇잎 속도·나무 휨을
@@ -31,7 +31,7 @@ var KMDScene = (function () {
   var LPBOX = { x: 0, y: 700, w: 340, h: 120 };
   var LP = { cx: 141, cy: 764, r: 164, k: 0.232 };      /* k = 세로/가로 납작비 */
   var LABEL = { cx: 141, cy: 762, r: 58, k: 0.226 };
-  var LP_SPEED = 33.333 / 60 * Math.PI * 2;             /* 실제 33⅓rpm (약 200°/초) */
+  var LP_SPEED = 18 / 60 * Math.PI * 2;                 /* 실제(33⅓rpm)보다 느긋한 18rpm (약 108°/초) */
 
   var CYCLE_SEC = 45;      /* 자동 순환 주기 */
   var FADE_SEC = 3.2;      /* 전환 크로스페이드 길이 */
@@ -198,7 +198,7 @@ var KMDScene = (function () {
     c.fillRect(-r, -r, r * 2, r * 2);
     c.restore();
     c.lineWidth = 1.6;
-    c.strokeStyle = 'rgba(8,14,24,0.34)';
+    c.strokeStyle = 'rgba(8,14,24,0.16)';
     c.stroke();
     return cv;
   }
@@ -256,8 +256,8 @@ var KMDScene = (function () {
       [1, 'rgba(244,249,255,0)']
     ]);
     var i, r;
-    for (i = 0; i < 280; i++) {
-      r = rnd(1.8, 4.4);
+    for (i = 0; i < 400; i++) {
+      r = rnd(1.8, 4.6);
       c.globalAlpha = rnd(0.5, 1);
       stamp(c, dot, rnd(0, TILE), rnd(0, TILE), r * 2, r * 2, TILE);
     }
@@ -341,8 +341,8 @@ var KMDScene = (function () {
 
     sprRainL = makeRainStreak('226,236,250');
     sprRainD = makeRainStreak('38,50,70');
-    tileRainFar = makeRainTile(420, 10, 26, 0.9, 1.4, 0.30, 0.70);
-    tileRainMid = makeRainTile(170, 22, 52, 1.2, 1.9, 0.34, 0.74);
+    tileRainFar = makeRainTile(460, 12, 30, 0.45, 0.75, 0.22, 0.55);
+    tileRainMid = makeRainTile(190, 26, 62, 0.6, 1.0, 0.24, 0.58);
     sprDrop = makeDrop();
     sprTrail = makeTrail();
 
@@ -391,16 +391,16 @@ var KMDScene = (function () {
       on: true
     };
     if (near) {
-      p.l = rnd(80, 190);
-      p.w = rnd(2.6, 5.0);
+      p.l = rnd(110, 230);
+      p.w = rnd(1.1, 1.9);
       p.v = rnd(1700, 2400);
-      p.a = rnd(0.16, 0.34);
+      p.a = rnd(0.10, 0.22);
       p.dk = Math.random() < 0.3;
     } else {
-      p.l = rnd(28, 72);
-      p.w = rnd(1.2, 2.1);
+      p.l = rnd(36, 90);
+      p.w = rnd(0.6, 1.05);
       p.v = rnd(1050, 1550);
-      p.a = rnd(0.45, 0.85);
+      p.a = rnd(0.30, 0.62);
       p.dk = Math.random() < 0.24;
     }
     return p;
@@ -409,9 +409,9 @@ var KMDScene = (function () {
   function newGlassDrop(age) {
     return {
       x: rnd(6, PANE.w - 6), y: rnd(6, PANE.h - 20),
-      r: Math.random() < 0.8 ? rnd(1.6, 3.6) : rnd(3.6, 6.4),
+      r: Math.random() < 0.85 ? rnd(1.2, 2.6) : rnd(2.6, 4.4),
       sq: rnd(0.95, 1.3),
-      age: age, life: rnd(7, 24), a: rnd(0.55, 0.95), on: true
+      age: age, life: rnd(7, 24), a: rnd(0.35, 0.7), on: true
     };
   }
 
@@ -419,7 +419,7 @@ var KMDScene = (function () {
     p.x = rnd(20, PANE.w - 20);
     p.y = first ? rnd(0, PANE.h * 0.8) : rnd(-20, PANE.h * 0.45);
     p.y0 = p.y;
-    p.r = rnd(3.2, 5.6);
+    p.r = rnd(2.2, 3.8);
     p.v = rnd(70, 190);
     p.f = rnd(0.7, 1.6);
     p.ph = rnd(0, 6.28);
@@ -480,9 +480,9 @@ var KMDScene = (function () {
     rainMid = [];
     for (i = 0; i < 230; i++) { rainMid.push(newRain(false, true)); }
     rainNear = [];
-    for (i = 0; i < 50; i++) { rainNear.push(newRain(true, true)); }
+    for (i = 0; i < 36; i++) { rainNear.push(newRain(true, true)); }
     gdrops = [];
-    for (i = 0; i < 90; i++) { p = newGlassDrop(0); p.age = rnd(0, p.life); gdrops.push(p); }
+    for (i = 0; i < 70; i++) { p = newGlassDrop(0); p.age = rnd(0, p.life); gdrops.push(p); }
     runners = [];
     for (i = 0; i < 10; i++) { p = { on: true }; resetRunner(p, true); runners.push(p); }
     mist = [];
@@ -495,11 +495,11 @@ var KMDScene = (function () {
     }
 
     snowMid = [];
-    for (i = 0; i < 340; i++) { snowMid.push(newFlake(0, true)); }
+    for (i = 0; i < 480; i++) { snowMid.push(newFlake(0, true)); }
     snowNear = [];
-    for (i = 0; i < 130; i++) { snowNear.push(newFlake(1, true)); }
+    for (i = 0; i < 200; i++) { snowNear.push(newFlake(1, true)); }
     snowClose = [];
-    for (i = 0; i < 18; i++) { snowClose.push(newFlake(2, true)); }
+    for (i = 0; i < 26; i++) { snowClose.push(newFlake(2, true)); }
 
     wisps = [];
     for (i = 0; i < 12; i++) {
@@ -982,7 +982,7 @@ var KMDScene = (function () {
   /* ------------------------------------------------------------ 그리기: 날씨 */
   function tintAlpha(m) {
     if (m === 'rain') { return 0.215; }
-    if (m === 'snow') { return 0.125; }
+    if (m === 'snow') { return 0.16; }
     return 0.07;
   }
 
@@ -1065,10 +1065,10 @@ var KMDScene = (function () {
       len = Math.min(p.y - p.y0, 190);
       if (len > 4) {
         top = p.y - len;
-        c.globalAlpha = k * 0.5;
+        c.globalAlpha = k * 0.32;
         c.drawImage(sprTrail, p.x - p.r * 0.75, top, p.r * 1.5, len);
       }
-      c.globalAlpha = k * 0.95;
+      c.globalAlpha = k * 0.75;
       c.drawImage(sprDrop, p.x - p.r * 1.26, p.y - p.r * 1.7, p.r * 2.52, p.r * 3.4);
     }
     c.globalAlpha = 1;
